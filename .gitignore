@@ -1,0 +1,11 @@
+# Build output (run.bat recreates it)
+bin/
+
+# Local editor and tool settings
+.claude/
+.vs/
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini

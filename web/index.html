@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting and Searching Simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sorting and Searching Simulator</h1>
+    <p>Search an unsorted list, sort it, then search again. Compare the work at each stage.</p>
+  </header>
+
+  <main>
+    <form id="setup" class="panel" novalidate>
+      <div class="field">
+        <label for="size">How many numbers?</label>
+        <div class="joined">
+          <select id="size">
+            <option>10</option>
+            <option selected>100</option>
+            <option>500</option>
+            <option>1000</option>
+            <option>5000</option>
+            <option>10000</option>
+            <option value="custom">Custom…</option>
+          </select>
+          <input id="customSize" type="number" min="10" max="10000" step="1"
+                 placeholder="10–10000" aria-label="Custom list size" hidden>
+        </div>
+      </div>
+      <div class="field">
+        <label for="algorithm">Sorting algorithm</label>
+        <select id="algorithm"></select>
+      </div>
+      <button id="generate" type="button" class="secondary">Generate list</button>
+      <div class="field">
+        <label for="target">Number to search for</label>
+        <div class="joined">
+          <input id="target" type="number" step="1" placeholder="e.g. 57">
+          <button id="pick" type="button" class="secondary">Pick one</button>
+        </div>
+      </div>
+      <button id="start" type="submit" class="primary">Start search</button>
+      <button id="reset" type="button" class="secondary" hidden>Start over</button>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <section id="simulation" class="panel" aria-labelledby="simTitle">
+      <ol id="stages">
+        <li data-stage="1">Search unsorted list</li>
+        <li data-stage="2">Sort list</li>
+        <li data-stage="3">Search sorted list</li>
+      </ol>
+
+      <div class="simHead">
+        <div>
+          <h2 id="simTitle">Unsorted list</h2>
+          <p id="status" aria-live="polite"></p>
+        </div>
+        <div id="player" hidden>
+          <label for="speed">Speed</label>
+          <select id="speed">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+          <button id="pause" type="button" class="secondary">Pause</button>
+          <button id="skip" type="button" class="secondary">Skip</button>
+        </div>
+      </div>
+
+      <p id="step" class="mono"></p>
+      <div id="canvasWrap">
+        <canvas id="canvas" role="img" aria-label="The list of numbers"></canvas>
+        <div id="cellTip" class="tooltip" hidden></div>
+      </div>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <div id="results"></div>
+  </main>
+
+  <noscript>This app needs JavaScript for the animation.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
